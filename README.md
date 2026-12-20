@@ -199,4 +199,4 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
-Not decided yet.
+This project is licensed under the [MIT License](LICENSE).
