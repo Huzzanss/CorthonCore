@@ -1,0 +1,192 @@
+# =====================================================
+#  lang.yml - all player-facing messages (English)
+#  Placeholders look like {name}. Keep them unchanged.
+#  Colors use & codes (&a green, &c red, &e yellow, &7 gray, &f white, ...).
+# =====================================================
+
+prefix: "&8[&6CorthonCore&8] &r"
+
+error:
+  player-only: "&cThis command can only be used by players."
+  no-permission: "&cYou don't have permission to do that."
+
+teleport:
+  warmup: "&eTeleporting to &f{target} &ein &6{seconds}&es... &7(don't move)"
+  cancelled-moved: "&cTeleport cancelled because you moved."
+  unsafe: "&cDestination is not safe (lava or no free space). Teleport cancelled."
+  success: "&aTeleported to &e{target}&a!"
+  failed: "&cTeleport failed. Please try again."
+  connecting: "&aConnecting to &e{target}&a..."
+  world-not-loaded: "&cDestination world is not loaded on this server."
+
+spawn:
+  not-set: "&cSpawn is not available (not set, or its world is not loaded)."
+
+label:
+  spawn: "Spawn"
+  hub: "Hub"
+  hub-world: "Hub in {world}"
+
+pwarp:
+  usage: "&7Usage: &e/pwarp &7| &e/pwarp set <name> &7| &e/pwarp delete <name>"
+  name-invalid: "&cWarp names must be 3-16 characters (letters, numbers, or _)."
+  world-blacklisted: "&cYou can't create a Player Warp in this world."
+  open-failed: "&cFailed to load Player Warps."
+  limit-reached: "&cYou have reached the limit of {max} Player Warps."
+  updated: "&aPlayer Warp &e{name} &ahas been updated to your current location."
+  created: "&aPlayer Warp &e{name} &ahas been created."
+  save-failed: "&cFailed to save the Player Warp. Please try again later."
+  deleted: "&aPlayer Warp &e{name} &ahas been deleted."
+  not-found: "&cYou don't have a Player Warp named &e{name}&c."
+  delete-failed: "&cFailed to delete the Player Warp. Please try again later."
+
+admin:
+  root-usage: "&7Usage: &e/corthoncore admin <set|remove|info|reload>"
+  help-header: "&7Admin commands:"
+  help-set: "&e/corthoncore admin set <spawn|hub>"
+  help-remove: "&e/corthoncore admin remove <spawn|hub>"
+  help-info: "&e/corthoncore admin info"
+  help-reload: "&e/corthoncore admin reload"
+  help-announcement: "&e/corthoncore admin announcement <title> | <subtitle>"
+  help-discord: "&e/corthoncore admin discord test <channel>"
+  help-status: "&e/corthoncore admin status"
+  help-maintenance: "&e/corthoncore admin maintenance <on|off|whitelist>"
+  help-restart: "&e/corthoncore admin restart <minutes|cancel>"
+  help-feature: "&e/corthoncore admin disable|enable <spawn|hub|selector>"
+  set-usage: "&7Usage: &e/corthoncore admin set <spawn|hub>"
+  remove-usage: "&7Usage: &e/corthoncore admin remove <spawn|hub>"
+  saved: "&a{label} saved at your current location."
+  save-failed: "&cFailed to save the location. Check the server log."
+  removed: "&a{label} removed."
+  not-set: "&c{label} is not set."
+  remove-failed: "&cFailed to remove the location. Check the server log."
+  remove-needs-player: "&cRun this in-game, because a hub is removed based on the world you are standing in."
+  reloaded: "&aCorthonCore config and language reloaded."
+  info-line: "&7{label}: &f{world} &7({x}, {y}, {z})"
+  info-unset: "&7{label}: &cnot set"
+  info-hub-none: "&7Hubs: &cnone set"
+
+gui:
+  close: "&cClose"
+  back-hub: "&eBack to Hub"
+  prev-page: "&aPrevious Page"
+  next-page: "&aNext Page"
+  no-prev: "&7No previous page"
+  no-next: "&7No next page"
+  info: "&fInfo"
+  info-total: "&7Total warps: &e{total}"
+  info-page: "&7Page: &e{page}&7/&e{pages}"
+  hub:
+    title: "&6&lCorthon Hub"
+    online: "&7Players online: &a{count}"
+    world-missing: "&cWorld not found"
+    click-travel: "&eClick to travel"
+    world-unavailable: "&cDestination world is not available yet."
+    server-unset: "&cServer is not set in config.yml."
+    warps-name: "&bServer Warps"
+    warps-lore: "&7Official warps created by admins"
+    pwarps-name: "&dPlayer Warps"
+    pwarps-lore: "&7Warps created by players"
+  warps:
+    title: "&b&lServer Warps"
+  warp:
+    world-missing: "&cWorld is not loaded on this server"
+    click-teleport: "&eClick to teleport"
+  pwarps:
+    title: "&d&lPlayer Warps &8({page}/{pages})"
+  pwarp:
+    owner: "&7Owner: &f{owner}"
+    world: "&7World: &f{world}"
+    coords: "&7Coordinates: &f{x}, {y}, {z}"
+    click-teleport: "&eClick to teleport"
+
+compass:
+  name: "&6Hub Menu &7(right-click)"
+  lore: "&7Open the Hub menu"
+
+announcement:
+  usage: "&7Usage: &e/announcement <title> | <subtitle>"
+  chat: "&6[Announcement] &f{text}"
+  sent: "&aAnnouncement sent to all players and Discord."
+  sent-no-discord: "&aAnnouncement sent to all players. (No Discord webhook is set for announcements.)"
+
+discord:
+  disabled: "&cDiscord notifications are turned off in config.yml."
+  not-configured: "&cNo webhook is set for the '{channel}' channel."
+  test-usage: "&7Usage: &e/corthoncore admin discord test <server-status|player-activity|achievements|announcements>"
+  test-message: "CorthonCore test message. If you can read this, the webhook works."
+  test-ok: "&aTest message sent to the '{channel}' channel."
+  test-failed: "&cTest message failed. Check the server log."
+  server-started: "Server is online."
+  server-stopped: "Server is shutting down."
+  player-joined: "**{player}** joined the server."
+  player-left: "**{player}** left the server."
+  player-died: "**{player}** died."
+  advancement: "**{player}** earned the advancement **{advancement}**."
+  announcement: "**[Announcement]** {title}\n{subtitle}"
+  announcement-title: "**[Announcement]** {title}"
+  restart-in: "**[Restart]** The server restarts in {minutes} minute(s)."
+  restart-now: "**[Restart]** The server is restarting now."
+
+join:
+  first-time: "&aWelcome to the server, &e{name}&a!"
+  returning: "&7Welcome back, &e{name}&7. Playtime: &f{time}&7. Player Warps: &f{warps}&7."
+
+stats:
+  title: "&6&lYour Stats"
+  playtime: "&7Playtime: &f{time}"
+  warps: "&7Player Warps: &f{count}"
+  stamps: "&7Passport stamps: &f{count} &8(coming soon)"
+  stars: "&7Stars received: &f{count} &8(coming soon)"
+  deaths: "&7Deaths: &f{count}"
+
+status:
+  header: "&6&lServer Status"
+  tps: "&7TPS (1m / 5m / 15m): &f{tps}"
+  players: "&7Players: &f{online}&7/&f{max}"
+  database: "&7Database size: &f{size}"
+  discord-queue: "&7Discord messages queued: &f{count}"
+  progress-unsaved: "&7Unsaved progress entries: &f{count}"
+  discord-header: "**Server status**"
+  discord-world: "{world}: {count} online"
+  discord-total: "Total online: {total}"
+  discord-updated: "Last updated: {time}"
+
+maintenance:
+  enabled: "&aMaintenance mode is now ON. Only whitelisted players can join."
+  disabled: "&aMaintenance mode is now OFF."
+  kick: "&cThe server is under maintenance. Please come back later."
+  usage: "&7Usage: &e/corthoncore admin maintenance <on|off|whitelist>"
+  whitelist-usage: "&7Usage: &e/corthoncore admin maintenance whitelist <add|remove|list> [player]"
+  whitelist-added: "&a{name} was added to the maintenance whitelist."
+  whitelist-removed: "&a{name} was removed from the maintenance whitelist."
+  whitelist-missing: "&c{name} is not on the maintenance whitelist."
+  player-unknown: "&cUnknown player. The player must have joined the server at least once."
+  whitelist-empty: "&7The maintenance whitelist is empty."
+  whitelist-line: "&7- &f{name}"
+  save-failed: "&cFailed to save maintenance settings. Check the server log."
+
+restart:
+  usage: "&7Usage: &e/corthoncore admin restart <minutes|cancel>"
+  scheduled: "&aServer restart scheduled in {minutes} minute(s)."
+  cancelled: "&aServer restart countdown cancelled."
+  none: "&cNo restart countdown is running."
+  title: "&c&lServer Restart"
+  subtitle: "&fRestarting in {minutes} minute(s)"
+  now-title: "&c&lRestarting Now"
+  now-subtitle: "&fThe server is restarting"
+  chat: "&c[Restart] &f{text}"
+
+schedule:
+  tip: "&6[Tip] &f{text}"
+
+feature:
+  usage: "&7Usage: &e/corthoncore admin disable|enable <spawn|hub|selector>"
+  disabled: "&a{feature} has been disabled."
+  enabled: "&a{feature} has been enabled."
+  save-failed: "&cFailed to save the feature setting. Check the server log."
+  spawn-disabled: "&cSpawn is currently disabled."
+  hub-disabled: "&cHub is currently disabled."
+  name-spawn: "Spawn"
+  name-hub: "Hub"
+  name-selector: "Server selector"

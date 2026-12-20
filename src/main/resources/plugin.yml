@@ -1,0 +1,67 @@
+name: CorthonCore
+version: '${project.version}'
+main: com.corthon.core.CorthonCore
+api-version: '26.4'
+author: Corthon
+description: Hub menu, server warps, player warps, spawn and hub locations, and rewards, backed by SQLite.
+
+commands:
+  hub:
+    description: Teleport to the hub of the world you are in (opens the menu if none is set).
+    usage: /hub
+    permission: corthoncore.hub
+  menu:
+    description: Open the Hub menu (worlds, servers, and warps).
+    usage: /menu
+    permission: corthoncore.hub
+  warps:
+    description: Open the server warps menu.
+    usage: /warps
+    permission: corthoncore.warps
+  pwarp:
+    description: Open and manage Player Warps.
+    usage: /pwarp [set|delete] [name]
+    aliases: [pwarps]
+    permission: corthoncore.pwarp.use
+  spawn:
+    description: Teleport to spawn.
+    usage: /spawn
+    permission: corthoncore.spawn
+  stats:
+    description: Show your playtime, Player Warps, stamps, stars, and deaths.
+    usage: /stats
+    permission: corthoncore.stats
+  announcement:
+    description: Show a title announcement to all players and post it to Discord.
+    usage: /announcement <title> | <subtitle>
+    permission: corthoncore.admin
+  corthoncore:
+    description: CorthonCore admin commands.
+    usage: /corthoncore admin <set|remove|info|reload>
+    permission: corthoncore.admin
+
+permissions:
+  corthoncore.hub:
+    description: Use /hub and /menu, and the Hub compass.
+    default: true
+  corthoncore.warps:
+    description: Open the server warps menu.
+    default: true
+  corthoncore.pwarp.use:
+    description: Open the Player Warps menu.
+    default: true
+  corthoncore.pwarp.set:
+    description: Create or update your own Player Warps.
+    default: true
+  corthoncore.pwarp.delete:
+    description: Delete your own Player Warps.
+    default: true
+  corthoncore.spawn:
+    description: Teleport to spawn.
+    default: true
+  corthoncore.stats:
+    description: Use /stats.
+    default: true
+  corthoncore.admin:
+    description: Use every admin command (/corthoncore admin ...).
+    default: op

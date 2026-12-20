@@ -1,0 +1,127 @@
+# =====================================================
+#  CorthonCore - config.yml
+#  Player-facing messages live in lang.yml.
+# =====================================================
+
+# Teleport mode:
+#   MULTIVERSE -> teleport between worlds on this server (uses the 'world' key).
+#   PROXY      -> send players to another server via BungeeCord/Velocity (uses the 'server' key).
+teleport-mode: MULTIVERSE
+
+# Countdown before a teleport, in seconds. 0 = teleport immediately.
+# The teleport is cancelled if the player moves during the countdown.
+warmup-seconds: 3
+
+# Maximum Player Warps per player when no corthoncore.pwarp.max.<n> permission applies.
+default-max-player-warps: 1
+
+# Worlds where players are NOT allowed to create Player Warps (not case-sensitive).
+blacklisted-worlds:
+  - world_lobby
+  - world_event
+
+# Minimum delay between GUI button clicks, in milliseconds (anti-spam).
+click-cooldown-ms: 500
+
+# Timezone used for daily resets (rewards and quests). Example: Asia/Jakarta, UTC, Europe/London.
+timezone: Asia/Jakarta
+
+# How often changed player progress is saved to the database, in seconds.
+progress-flush-seconds: 60
+
+# Hub compass given to players when they join.
+hub-compass:
+  enabled: true
+  slot: 8        # hotbar slot, 0-8
+
+# Buttons in the Hub menu. Slots must be 0-35 (slots 36-44 are used by navigation).
+hub-items:
+  - name: "&aSurvival"
+    icon: GRASS_BLOCK
+    slot: 11
+    world: world_survival     # used when teleport-mode is MULTIVERSE
+    server: survival          # used when teleport-mode is PROXY
+    lore:
+      - "&7The main survival world"
+  - name: "&bCreative"
+    icon: DIAMOND_BLOCK
+    slot: 13
+    world: world_creative
+    server: creative
+    lore:
+      - "&7Build freely"
+  - name: "&dEvent"
+    icon: FIREWORK_ROCKET
+    slot: 15
+    world: world_event
+    server: event
+    lore:
+      - "&7Events and minigames"
+
+# Official warps created by admins (the /warps menu).
+# Slots must be 0-35. yaw and pitch are optional.
+server-warps:
+  - name: "&6Spawn"
+    icon: NETHER_STAR
+    slot: 11
+    world: world
+    x: 0.5
+    y: 64
+    z: 0.5
+    yaw: 0
+    pitch: 0
+    lore:
+      - "&7The server starting point"
+  - name: "&cPvP Arena"
+    icon: IRON_SWORD
+    slot: 13
+    world: world_pvp
+    x: 100.5
+    y: 70
+    z: 100.5
+    yaw: 90
+    pitch: 0
+    lore:
+      - "&7Practice area for PvP"
+
+# Discord notifications. Webhook URLs are secrets: do not share this file or commit it to a public repo.
+# An empty webhook turns that channel off.
+discord:
+  enabled: false
+  username: "CorthonCore"
+  webhooks:
+    server-status: ""        # server start and stop
+    player-activity: ""      # join, quit, death
+    achievements: ""         # advancements
+    announcements: ""        # /announcement
+  events:
+    server-start: true
+    server-stop: true
+    join: true
+    quit: true
+    death: true
+    advancement: true
+
+# Title announcements (/announcement). Times are in ticks (20 ticks = 1 second).
+announcement:
+  fade-in: 10
+  stay: 70
+  fade-out: 20
+  sound: "minecraft:entity.player.levelup"  # leave empty for no sound
+
+# Maintenance mode. While it is on, only whitelisted players can join.
+# Turn it on with: /corthoncore admin maintenance on
+maintenance:
+  motd: "&cServer is under maintenance. Please come back later."
+
+# Scheduled messages.
+# Tips rotate in chat every tip-interval-minutes. Use an empty list to turn them off.
+scheduled:
+  tip-interval-minutes: 5
+  tips:
+    - "Use /hub to return to the hub of your world."
+    - "Use /pwarp set <name> to save your location as a Player Warp."
+    - "Use /spawn to go back to spawn."
+    - "Use /stats to see your playtime and deaths."
+
+
